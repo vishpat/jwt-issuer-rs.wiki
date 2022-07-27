@@ -6,6 +6,8 @@ openssl ec -in key.pem -pubout -out public.pem
 
 # EC keys to JWK
 
+```node-jose``` npm package enables conversion of PEM keys to JWK
+
 ```
 cat key.pem | sudo docker run -i danedmunds/pem-to-jwk:latest
 cat public.pem | sudo docker run -i danedmunds/pem-to-jwk:latest
