@@ -13,7 +13,7 @@ cat key.pem | sudo docker run -i danedmunds/pem-to-jwk:latest
 cat public.pem | sudo docker run -i danedmunds/pem-to-jwk:latest
 ```
 
-```
+```javascript
 const jose = require('node-jose');
 const fs = require('fs');
 
