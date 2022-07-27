@@ -20,7 +20,7 @@ const fs = require('fs');
 fs.readFile('key.pem', 'utf8', (err, data) => {
     if (err) throw err;
     jose.JWK.asKey(data, 'pem').then((key) => {
-        console.log(key.toJSON(true));
+        console.log(JSON.stringify(key.toJSON(true), null, 2));
     });
 });
 ```
