@@ -12,3 +12,15 @@ openssl ec -in key.pem -pubout -out public.pem
 cat key.pem | sudo docker run -i danedmunds/pem-to-jwk:latest
 cat public.pem | sudo docker run -i danedmunds/pem-to-jwk:latest
 ```
+
+```
+const jose = require('node-jose');
+const fs = require('fs');
+
+fs.readFile('key.pem', 'utf8', (err, data) => {
+    if (err) throw err;
+    jose.JWK.asKey(data, 'pem').then((key) => {
+        console.log(key.toJSON(true));
+    });
+});
+```
